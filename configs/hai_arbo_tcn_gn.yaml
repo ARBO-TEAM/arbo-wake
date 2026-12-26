@@ -1,0 +1,41 @@
+model_name: "hai_arbo_tcn_gn"
+target_phrase:
+  - "hai arbo"
+
+custom_negative_phrases:
+  - "hai"
+  - "arbo"
+  - "halo"
+  - "ayo"
+  - "hai bro"
+  - "hai karbo"
+  - "hai turbo"
+  - "hai arko"
+  - "hai baro"
+  - "halo arbo"
+  - "hai ardi"
+  - "hai bobo"
+  - "karbohidrat"
+  - "harbor"
+  - "turbo"
+  - "bobo"
+
+features_dir: "E:/test/openwakeup-upgrade/data/hai_arbo"
+output_dir: "./output"
+
+false_positive_validation_data_path: "E:/test/openwakeup/data/validation_set_features.npy"
+feature_data_files:
+  "ACAV100M_sample": "E:/test/openwakeup/data/openwakeword_features_ACAV100M_2000_hrs_16bit.npy"
+
+batch_n_per_class:
+  "ACAV100M_sample": 1024
+  "adversarial_negative": 50
+  "positive": 50
+
+model_type: "tcn"
+layer_size: 64
+tcn_norm: "group"
+tcn_dropout: 0.0
+steps: 10000
+max_negative_weight: 1500
+target_false_positives_per_hour: 0.2

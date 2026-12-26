@@ -1,0 +1,69 @@
+name: Bug report
+description: Report a defect in training, ONNX export, Python runtime, or the web demo.
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Please do not attach private voice recordings to public issues.
+  - type: textarea
+    id: summary
+    attributes:
+      label: What happened?
+      description: Describe the bug clearly, including expected vs actual behavior.
+      placeholder: Expected the model to trigger on "hai arbo", but scores stayed near 0.01.
+    validations:
+      required: true
+  - type: dropdown
+    id: os
+    attributes:
+      label: Operating System
+      options:
+        - Windows 11
+        - Windows 10
+        - Linux
+        - macOS
+        - Browser only (GitHub Pages demo)
+    validations:
+      required: true
+  - type: input
+    id: runtime_version
+    attributes:
+      label: Python / Bun version
+      description: Include browser name and version if reporting a web demo bug.
+      placeholder: Python 3.11.9 / Bun 1.2.x (or Chrome 131)
+    validations:
+      required: true
+  - type: input
+    id: model_file
+    attributes:
+      label: Model file
+      placeholder: hai_arbo_tcn_gn.onnx
+    validations:
+      required: true
+  - type: input
+    id: threshold
+    attributes:
+      label: Threshold
+      placeholder: "0.5"
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Run `make run` in `hai_arbo_bundle`
+        2. Speak "..." into USB microphone
+        3. Observe output
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Console output / logs
+      description: Paste relevant terminal or browser console logs.
+      render: shell
+    validations:
+      required: false

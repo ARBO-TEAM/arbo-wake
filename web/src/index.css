@@ -1,0 +1,118 @@
+@import "tailwindcss";
+
+@theme {
+  --color-parchment: #f7f5f0;
+  --color-parchment-deep: #efece4;
+  --color-surface: #ffffff;
+  --color-border: #e2ddd2;
+  --color-border-strong: #cfc8b9;
+  --color-ink: #181a18;
+  --color-ink-muted: #52554f;
+  --color-vermilion: #c84b28;
+  --color-vermilion-deep: #ab3d1e;
+  --color-listening: #1f6e5c;
+  --color-listening-tint: #edf5f3;
+  --color-vermilion-tint: #fbf0ec;
+
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+:root {
+  color-scheme: light;
+  background-color: #f7f5f0;
+  color: #181a18;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-family: var(--font-sans);
+  overflow-x: clip;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background-color: #f7f5f0;
+  color: #181a18;
+  overflow-x: clip;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Precision hairline range input */
+input[type="range"].instrument-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 28px;
+  background: transparent;
+  cursor: pointer;
+}
+
+input[type="range"].instrument-slider::-webkit-slider-runnable-track {
+  height: 2px;
+  background: #cfc8b9;
+  border-radius: 1px;
+}
+
+input[type="range"].instrument-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  margin-top: -8px;
+  border-radius: 2px;
+  background: #181a18;
+  border: 2px solid #ffffff;
+  box-shadow: 0 0 0 1px #181a18;
+  transition: background-color 140ms ease, box-shadow 140ms ease;
+}
+
+input[type="range"].instrument-slider:hover::-webkit-slider-thumb {
+  background: #c84b28;
+  box-shadow: 0 0 0 1px #c84b28;
+}
+
+input[type="range"].instrument-slider::-moz-range-track {
+  height: 2px;
+  background: #cfc8b9;
+  border-radius: 1px;
+}
+
+input[type="range"].instrument-slider::-moz-range-thumb {
+  width: 18px;
+  height: 18px;
+  border-radius: 2px;
+  background: #181a18;
+  border: 2px solid #ffffff;
+  box-shadow: 0 0 0 1px #181a18;
+}
+
+input[type="range"].instrument-slider:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible {
+  outline: 2px solid #c84b28;
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

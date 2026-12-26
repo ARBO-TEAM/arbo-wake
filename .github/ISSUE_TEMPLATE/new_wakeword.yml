@@ -1,0 +1,54 @@
+name: New wake word
+description: Request or propose a new Indonesian wake-word phrase.
+title: "[Wake Word]: "
+labels: ["enhancement", "wake-word"]
+body:
+  - type: input
+    id: phrase
+    attributes:
+      label: Wake-word phrase
+      description: Exact phrase to detect (2 to 4 syllables works best).
+      placeholder: hai arbo
+    validations:
+      required: true
+  - type: input
+    id: language_accent
+    attributes:
+      label: Language / accent
+      description: Target language, dialect, or regional accent coverage.
+      placeholder: Indonesian (standard + casual Javanese/Sundanese-accented)
+    validations:
+      required: true
+  - type: textarea
+    id: adversarial_negatives
+    attributes:
+      label: Suggested adversarial negatives
+      description: List phonetically similar words or phrases that must NOT trigger the model.
+      placeholder: |
+        - hai agung
+        - hai ardi
+        - hai aldo
+        - turbo
+        - kargo
+        - halo
+    validations:
+      required: true
+  - type: dropdown
+    id: real_mic_availability
+    attributes:
+      label: Real-mic test availability
+      description: Can you record labeled 16 kHz mono clips for real-world validation?
+      options:
+        - Yes, multiple speakers and rooms
+        - Yes, single speaker
+        - Not yet (synthetic TTS eval only)
+    validations:
+      required: true
+  - type: textarea
+    id: notes
+    attributes:
+      label: Additional context
+      description: Target device, latency budget, acceptable FP/hr, or use case.
+      placeholder: Desktop USB mic, target <= 0.5 FP/hr.
+    validations:
+      required: false
